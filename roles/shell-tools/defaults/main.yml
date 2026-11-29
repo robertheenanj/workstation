@@ -1,0 +1,8 @@
+shell_tools_packages:
+  - fzf
+  - zoxide
+  - eza 
+  - bat
+  - ripgrep
+  - fd-find
+  - starship

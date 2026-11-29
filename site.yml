@@ -1,0 +1,15 @@
+- name: Common setup for all workstations
+  hosts: workstations
+  become: true
+  roles:
+    - shell-tools
+
+- name: Laptop setup
+  hosts: laptops
+  become: true
+  roles: []
+
+- name: Dell XPS 15 9560 setup
+  hosts: xpslaptop
+  become: true
+  roles: []

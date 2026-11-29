@@ -1,0 +1,12 @@
+- name: Enable starship COPR
+  ansible.builtin.command: dnf copr enable -y atim/starship
+  args:
+    creates: /etc/yum.repos.d/_copr:copr.fedorainfracloud.org:atim:starship.repo
+
+- name: Install shell tools
+  ansible.builtin.dnf5:
+    name: "{{ shell_tools_packages }}"
+    state: present
+
+
+
