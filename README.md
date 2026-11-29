@@ -10,6 +10,7 @@
 | `site.yml` | Entry point, one play per layer |
 | `inventory/hosts.yml` | Machines grouped as `workstations` > `laptops` / `desktops` |
 | `roles/` | One role per subject area (e.g. `shell-tools`) |
+| roles/repos/ | adds GPG keys for rpm fusion and flathub |
 
 - Roles are applied shrinking domains, workstations down
 

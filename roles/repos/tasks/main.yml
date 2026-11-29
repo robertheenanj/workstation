@@ -1,0 +1,24 @@
+- name: Install distribution GPG keys
+  ansible.builtin.dnf5:
+    name: distribution-gpg-keys
+    state: present
+
+- name: Import RPM Fusion GPG keys
+  ansible.builtin.rpm_key:
+    key: "/usr/share/distribution-gpg-keys/rpmfusion/RPM-GPG-KEY-rpmfusion-{{ item }}-fedora-{{ ansible_facts['distribution_major_version'] }}"
+    state: present
+  loop: "{{ rpmfusion_repos }}"
+
+- name: Install RPM Fusion release packages
+  ansible.builtin.dnf5:
+    name: "https://mirrors.rpmfusion.org/{{ item }}/fedora/rpmfusion-{{ item }}-release-{{ ansible_facts['distribution_major_version'] }}.noarch.rpm"
+    state: present
+  loop: "{{ rpmfusion_repos }}"
+
+- name: Add and enable Flathub
+  community.general.flatpak_remote:
+    name: flathub
+    flatpakrepo_url: https://dl.flathub.org/repo/flathub.flatpakrepo
+    method: system
+    enabled: true
+    state: present

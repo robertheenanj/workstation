@@ -2,6 +2,7 @@
   hosts: workstations
   become: true
   roles:
+    - repos
     - shell-tools
 
 - name: Laptop setup
