@@ -16,7 +16,7 @@
 ## usage
 
 ```bash
-sudo dnf install -y git ansible
+sudo dnf install -y git ansible pre-commit
 git clone https://github.com/robertheenanj/workstation ~/Projects/github.com/robertheenanj/workstation
 cd ~/Projects/github.com/robertheenanj/workstation
 pre-commit install
