@@ -1,0 +1,4 @@
+multiedia_codec_packages:
+  - gstreamer1-plugins-bad-feeworld
+  - gstreamer1-plugins-ugly
+multimedia_vaapi_packages: []

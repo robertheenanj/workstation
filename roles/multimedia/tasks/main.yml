@@ -1,0 +1,24 @@
+- name: Swap ffmpeg-free ffor full ffmpeg
+  ansible.builtin.dnf5:
+    name: ffmpeg
+    state: present
+    allowerasing: true
+
+- name: Install multimedia codec group
+  ansible.builtin.dnf5:
+    name: "@multimedia"
+    state: present
+    install_weak_deps: false
+    exclude: PackageKit-gstreamer-plugin
+
+- name: Install VA-API tools
+  ansible.builtin.dnf5:
+    name: libva-utils
+    state: present
+
+- name: Install GStreamer video drivers
+  ansible.builtin.dnf5:
+    name: "{{ multimedia_codec_packages }}"
+    state: present
+    allowerasing: true
+    install_weak_deps: false

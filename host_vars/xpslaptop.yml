@@ -1,2 +1,4 @@
 host_packages:
   - powertop
+multimedia_vaapi_packages:
+  - intel-medi-driver
